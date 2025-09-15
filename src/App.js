@@ -1,45 +1,43 @@
-import React from "react"; 
+import React, { useState } from "react";
+import './App.css'; 
 
-class Counter extends React.Component{
+function App(){
 
-state = {
-    count: 0,
-}
+    const [count, setCount] = useState(0)
 
-increment = () => {
-    this.setState({ count: this.state.count + 1 })
-}
-
-subtraction = () =>{
-    this.setState({count: this.state.count - 1})
-}
-
-multiplicationByTwo = () =>{
-    this.setState({count: this.state.count * 2})
-}
-
-divisionByTwo = () =>{
-    this.setState({count: this.state.count / 2})
-}
-
-reset = () => {
-    this.setState({count: 0})
-}
-    render(){
-        return(
-            <>
-                <div>
-                    <h2> Счетчик: {this.state.count}</h2>
-                    <button onClick={this.increment}>Увеличить</button>
-                    <button onClick={this.subtraction}>Уменьшить</button>
-                    <button onClick={this.multiplicationByTwo}> Умножить на 2</button>
-                    <button onClick={this.divisionByTwo}> Поделить на 2</button>
-                    <button onClick={this.reset}>СБРОС</button>
-
-                </div>
-            </>
-        )
+    const increment = function(){
+        setCount(count + 1)
     }
+
+    const subtraction = function(){
+        setCount(count - 1)
+    }
+
+    const multiplicationByTwo = function(){
+        setCount(count * 2)
+    }
+
+    const reset = function(){
+        setCount(0)
+    }
+
+
+
+    return(
+        <>
+        <div>
+            <h1 className="count">Счетчик: {count}</h1>
+            <div>
+            <button onClick={increment}> Увеличить</button>
+            <button onClick={subtraction}> Уменьшить</button>
+            <button onClick={multiplicationByTwo}> Умножить на 2</button>
+            <button onClick={reset}> Сброс</button>
+            </div>
+            
+
+        </div>
+        </>
+    )
 }
 
-export default Counter
+export default App
