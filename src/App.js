@@ -1,45 +1,27 @@
-import React from "react"; 
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
+import './App.css';
+import Home from './Components/Home';
+import About from './Components/About';
+import Contact from './Components/Contact';
 
-class Counter extends React.Component{
+function App() {
+  return (
+        <BrowserRouter>
+        
+        <Link to= "/" style={{marginRight: "10px", backgroundColor: "#b24f4fff" }}>Главная</Link>
+        <Link to= "/Aboutыы" style={{marginRight: "10px"}}>О нас</Link>
+        <Link to= "/Contact">Контакты</Link>
 
-state = {
-    count: 0,
+        <Routes>
+            <Route path='/' element={<Home/>}></Route>
+            <Route path='/Aboutыы' element={<About/>}></Route>
+            <Route path='/Contact' element={<Contact/>}></Route>
+        </Routes>
+        </BrowserRouter>
+
+
+  );
 }
 
-increment = () => {
-    this.setState({ count: this.state.count + 1 })
-}
+export default App;
 
-subtraction = () =>{
-    this.setState({count: this.state.count - 1})
-}
-
-multiplicationByTwo = () =>{
-    this.setState({count: this.state.count * 2})
-}
-
-divisionByTwo = () =>{
-    this.setState({count: this.state.count / 2})
-}
-
-reset = () => {
-    this.setState({count: 0})
-}
-    render(){
-        return(
-            <>
-                <div>
-                    <h2> Счетчик: {this.state.count}</h2>
-                    <button onClick={this.increment}>Увеличить</button>
-                    <button onClick={this.subtraction}>Уменьшить</button>
-                    <button onClick={this.multiplicationByTwo}> Умножить на 2</button>
-                    <button onClick={this.divisionByTwo}> Поделить на 2</button>
-                    <button onClick={this.reset}>СБРОС</button>
-
-                </div>
-            </>
-        )
-    }
-}
-
-export default Counter
